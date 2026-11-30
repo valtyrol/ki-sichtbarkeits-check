@@ -526,14 +526,14 @@ var SC_BROWSER_LINKS = [
 ];
 
 // Privates Fenster je Browser. Tastenkombination und Menuepfad.
-// Menuewege je Browser und Betriebssystem (geprueft 30.11.2026: Herstellerhilfen und Test Fritz
+// Menuewege je Browser und Betriebssystem (geprueft 30.11.2026: Herstellerhilfen und Geraetetest
 // mit Vivaldi und Chrome am Mac). Die Menueleiste am Mac heisst je Browser verschieden (Vivaldi und
 // Safari "Ablage", Chrome "Datei"). Deshalb fuehrt der Weg ueber das Menue im Browserfenster, ausser bei
 // Safari und Vivaldi am Mac, wo die Menueleiste belegt ist.
 var SC_PRIVAT = {
   brave: { name: "Brave", win: "Strg + Umschalt + N", mac: "⌘ + Umschalt + N", menuWin: "Menü (drei Striche oben rechts) › Neues privates Fenster", menuMac: "Menü (drei Striche oben rechts) › Neues privates Fenster" },
   chrome: { name: "Chrome", win: "Strg + Umschalt + N", mac: "⌘ + Umschalt + N", menuWin: "Drei Punkte oben rechts › Neues Inkognitofenster", menuMac: "Drei Punkte oben rechts › Neues Inkognitofenster" },
-  // DuckDuckGo: privates Fenster heisst "Fire Window" (Geraetetest Fritz am Mac 30.11.2026). Windows ungetestet.
+  // DuckDuckGo: privates Fenster heisst "Fire Window" (Geraetetest am Mac 30.11.2026). Windows ungetestet.
   duckduckgo: { name: "DuckDuckGo", win: "", mac: "⌘ + Umschalt + N", menuWin: "Menü (drei Striche oben rechts) › Neues Fire Window", menuMac: "Menü (drei Striche oben rechts) › Neues Fire Window" },
   firefox: { name: "Firefox", win: "Strg + Umschalt + P", mac: "⌘ + Umschalt + P", menuWin: "Menü (drei Striche oben rechts) › Neues privates Fenster", menuMac: "Menü (drei Striche oben rechts) › Neues privates Fenster" },
   safari: { name: "Safari", win: "", mac: "⌘ + Umschalt + N", menuWin: "", menuMac: "Oben in der Menüleiste: Ablage › Neues privates Fenster" },
@@ -554,7 +554,7 @@ function scBrowser() {
   try {
     var ua = navigator.userAgent || "";
     // DuckDuckGo (v1.4): Am Mac meldet er sich als WebKit ohne "Safari/" und ohne "Chrome/" (Kennung
-    // aus dem Geraetetest Fritz 30.11.2026). Unter Windows ungetestet; "Ddg/" ist eine Annahme.
+    // aus dem Geraetetest 30.11.2026). Unter Windows ungetestet; "Ddg/" ist eine Annahme.
     if (/Ddg\//.test(ua)) return /Mac OS X/.test(ua) ? "duckduckgo" : "";
     if (/Mac OS X/.test(ua) && /AppleWebKit/.test(ua) && !/Safari\//.test(ua) && !/Chrome\//.test(ua) && !/Firefox\//.test(ua)) return "duckduckgo";
     if (/Edg\//.test(ua)) return "edge";
@@ -637,7 +637,7 @@ function scWebsiteBasis(w) {
   return m ? m[1] : "";
 }
 
-// Schritt 2 (v1.4, Korrektur 30.11.2026 nach Test Fritz): Der Hinweis „Inhaber dieses
+// Schritt 2 (v1.4, Korrektur 30.11.2026 nach Geraetetest): Der Hinweis „Inhaber dieses
 // Unternehmens?“ zeigt Google jedem, der nicht als Inhaber angemeldet ist, auch bei gepflegten
 // Profilen. Daran laesst sich nicht ablesen, ob jemand das Profil pflegt. Gefragt wird deshalb
 // nach dem, was man sehen oder wissen kann: Kasten, Grunddaten, Zugang.
@@ -812,7 +812,7 @@ function StartcheckView(props) {
   ) : null;
 
   function browserLinks() {
-    // DuckDuckGo nur am Mac anbieten (Entscheidung Fritz 30.11.2026: unter Windows ungetestet).
+    // DuckDuckGo nur am Mac anbieten (Festlegung 30.11.2026: unter Windows ungetestet).
     return SC_BROWSER_LINKS.filter(function (b) { return !b.nurMac || scIstMac(); }).map(function (b, i) {
       return <span key={b.id}>{i > 0 ? ", " : ""}<a href={b.url} target="_blank" rel="noopener noreferrer" style={{ color: "#2C5F8D", fontWeight: 600 }}>{b.name}</a>{b.hinweis ? " (" + b.hinweis + ")" : ""}</span>;
     });
@@ -1427,27 +1427,24 @@ export default function KISichtbarkeitsCheck() {
 
             <h4 style={{ fontSize: 14, fontWeight: 700, color: "#2d3748", margin: "0 0 6px" }}>Entwickelt nach Value-based Engineering (IEEE 7000)</h4>
             <p style={{ fontSize: 13.5, color: "#4A5568", lineHeight: 1.7, margin: "0 0 12px" }}>
-              Dieser Check wurde nach dem international standardisierten Ansatz des <strong>Value-based Engineering (IEEE 7000)</strong> entwickelt. Werte wie Fairness, Transparenz, Datensouver&auml;nit&auml;t und Wertsch&auml;tzung sind nicht nachtr&auml;glich erg&auml;nzt, sondern von Beginn an als &uuml;berpr&uuml;fbare Anforderungen &mdash; sogenannte <strong>Ethical Value Requirements (EVR)</strong> &mdash; in Konzeption und Umsetzung eingeflossen. Jede Funktion ist gegen diese Anforderungen gepr&uuml;ft: Es werden Beobachtungen dargestellt statt Handlungsanweisungen; bewertet wird die Darstellung in KI-Systemen, nicht die Qualit&auml;t Ihres Betriebs; und die Auswertung erfolgt bewusst durch ein neutrales Zweitmodell.
+              Dieser Check wurde nach <strong>Value-based Engineering</strong> entwickelt, dem Vorgehen der Norm ISO/IEC/IEEE 24748-7000 (bekannt als IEEE 7000). Werte wie Fairness, Transparenz, Datensouver&auml;nit&auml;t und Wertsch&auml;tzung sind von Beginn an als &uuml;berpr&uuml;fbare Anforderungen eingeflossen, sogenannte <strong>Ethical Value Requirements (EVR)</strong>. Die Bewertung der KI-Antworten formuliert Beobachtungen und keine Handlungsanweisungen. N&auml;chste Schritte nennt der Startcheck nur als Wiedergabe aus den Leitf&auml;den, jeweils mit Fundstelle. Bewertet wird die Darstellung in KI-Systemen, nie die Qualit&auml;t Ihres Betriebs. Keine KI bewertet ihre eigene Antwort.
             </p>
             <p style={{ fontSize: 13.5, color: "#4A5568", lineHeight: 1.7, margin: "0 0 16px" }}>
-              Die zugrunde liegende Methodik, die Prompt-Architektur und das vollst&auml;ndige EVR-Regelwerk sind Teil der Beratungsleistung von VALTYROL. Dieser Check liefert eine Ersteinsch&auml;tzung und Momentaufnahme &mdash; die fachliche Interpretation und Umsetzung erfolgt durch qualifizierte Beratung.
+              Quelltext und Wertedokumentation sind &ouml;ffentlich einsehbar: <a href="https://github.com/valtyrol/ki-sichtbarkeits-check" target="_blank" rel="noopener noreferrer" style={{ color: "#2C5F8D" }}>github.com/valtyrol/ki-sichtbarkeits-check</a>. Dieser Check liefert eine Ersteinsch&auml;tzung und Momentaufnahme.
             </p>
 
             <h4 style={{ fontSize: 14, fontWeight: 700, color: "#2d3748", margin: "0 0 6px" }}>Rechte am Tool</h4>
             <p style={{ fontSize: 13.5, color: "#4A5568", lineHeight: 1.7, margin: "0 0 12px" }}>
-              Dieses Werkzeug wurde von VALTYROL FlexCo im Auftrag der Tirol Werbung entwickelt und steht unter der Creative-Commons-Lizenz <a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener noreferrer" style={{ color: "#2C5F8D" }}>Namensnennung 4.0 International (CC BY 4.0)</a>. Es darf kostenfrei genutzt, angepasst, weitergegeben und in anderen Regionen eingesetzt werden — auch kommerziell.
+              Dieses Werkzeug wurde von VALTYROL FlexCo im Auftrag der Tirol Werbung entwickelt und steht unter der Creative-Commons-Lizenz <a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener noreferrer" style={{ color: "#2C5F8D" }}>Namensnennung 4.0 International (CC BY 4.0)</a>. Es darf kostenfrei genutzt, angepasst, weitergegeben und in anderen Regionen eingesetzt werden, auch kommerziell.
             </p>
             <p style={{ fontSize: 13.5, color: "#4A5568", lineHeight: 1.7, margin: "0 0 12px" }}>
-              Wer das Werkzeug weitergibt oder verändert, führt drei Angaben mit: die Namensnennung „Entwickelt von VALTYROL FlexCo im Auftrag der Tirol Werbung", einen Hinweis auf diese Lizenz samt Link, und bei Veränderungen die Angabe, dass Änderungen vorgenommen wurden. Bestehende Änderungshinweise bleiben erhalten. Die Namensnennung ist in der hier genannten Form anzugeben.
+              Wer das Werkzeug weitergibt oder verändert, führt drei Angaben mit: die Namensnennung „Entwickelt von VALTYROL FlexCo im Auftrag der Tirol Werbung", einen Hinweis auf diese Lizenz samt Link sowie bei Veränderungen die Angabe, dass Änderungen vorgenommen wurden. Bestehende Änderungshinweise bleiben erhalten. Die Namensnennung ist in der hier genannten Form anzugeben.
             </p>
             <p style={{ fontSize: 13.5, color: "#4A5568", lineHeight: 1.7, margin: "0 0 12px" }}>
               Marken- und Namensrechte sind nicht mitlizenziert. Die Bezeichnung „VALTYROL" darf daher nicht zur Kennzeichnung bearbeiteter Fassungen verwendet werden.
             </p>
             <p style={{ fontSize: 12, color: "#718096", lineHeight: 1.6, margin: "0 0 16px" }}>
               Das Werkzeug enthält die Bibliothek React (© Meta Platforms, MIT-Lizenz). Sie steht unter ihrer eigenen Lizenz; der Hinweistext liegt im Quelltext dieser Seite.
-            </p>
-            <p style={{ fontSize: 12, color: "#718096", lineHeight: 1.6, margin: "0 0 20px" }}>
-              Mehr zum werteorientierten Ansatz von VALTYROL: <a href="https://www.valtyrol.com" target="_blank" rel="noopener noreferrer" style={{ color: "#2C5F8D" }}>www.valtyrol.com</a>
             </p>
 
             <div style={{ textAlign: "right" }}>
