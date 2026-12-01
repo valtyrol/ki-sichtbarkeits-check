@@ -8,11 +8,7 @@ Herausgeberin dieses Verzeichnisses: VALTYROL FlexCo, Kufstein · [www.valtyrol.
 
 ## So verwenden Sie das Werkzeug
 
-**Direkt im Browser, ohne Download:** [Werkzeug starten](https://valtyrol.github.io/ki-sichtbarkeits-check/)
-
 Am besten am Computer. Das Werkzeug arbeitet mit privaten Fenstern und kopierten Texten, am Handy ist das mühsam.
-
-Oder als Datei zum Speichern auf Ihrem Gerät:
 
 1. Laden Sie die aktuelle Fassung herunter: [`fassungen/v1.4/ki-sichtbarkeits-check-v1.4.html`](fassungen/v1.4/ki-sichtbarkeits-check-v1.4.html). Auf der Dateiseite oben rechts auf das Download-Symbol klicken.
 2. Öffnen Sie die Datei mit einem Doppelklick. Sie läuft in Ihrem Browser, ohne Installation und ohne Konto.
@@ -51,8 +47,6 @@ Die Bilder zeigen Fassung v1.4 an erfundenen Musterbetrieben.
 Das Werkzeug arbeitet ausschließlich in Ihrem Browser. Es sendet nichts an einen Server und lädt nichts nach. Ihr Arbeitsstand bleibt auf Ihrem Gerät und lässt sich über „Neuer Test“ löschen. Es gibt keine Benutzerkonten. VALTYROL erhält Ihre Eingaben nicht. Eine Frage geht erst dann an einen KI-Anbieter, wenn Sie sie selbst dort einfügen. Ab dann gelten die Datenschutzbestimmungen dieses Anbieters.
 
 Im Startcheck liest das Werkzeug die Kennung Ihres Browsers aus (Browser und Betriebssystem), um die passende Tastenkombination zu zeigen. Sie wird weder gespeichert noch übertragen. Eine eingefügte robots.txt wertet das Werkzeug ebenfalls nur in Ihrem Browser aus. Seiten wie die Google-Suche öffnet es erst, wenn Sie auf den Knopf klicken. Was Sie dort sehen, liest das Werkzeug nicht mit.
-
-Öffnen Sie das Werkzeug über den Link „Werkzeug starten“, liefert GitHub die Seite aus. GitHub sieht dabei den Seitenaufruf wie bei jeder Website, Ihre Eingaben sieht es nicht. Wer auch das vermeiden will, lädt die Datei herunter.
 
 ## Fassungen
 
